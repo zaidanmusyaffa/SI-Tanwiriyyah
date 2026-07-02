@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile containing roles and unit assignments.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "unit_admin", "guru", "staff", "siswa", "wali"] },
+        "unit": { "type": "string", "enum": ["all", "RA", "MI", "DTA", "MTs", "MA", "Ponpes", "BLKK"] },
+        "name": { "type": "string" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["email", "role", "unit", "name", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student Record",
+      "description": "Core data of a student/santri.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "unit": { "type": "string" },
+        "nisn": { "type": "string" },
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["aktif", "nonaktif", "lulus", "pindah"] },
+        "angkatan": { "type": "number" },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["unit", "nisn", "name", "status"]
+    },
+    "Transaction": {
+      "title": "Financial Transaction",
+      "description": "Cashflow entry for revenue or expenses.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["pemasukan", "pengeluaran"] },
+        "unit": { "type": "string" },
+        "amount": { "type": "number" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "number" }
+      },
+      "required": ["type", "unit", "amount", "category", "createdBy", "createdAt"]
+    },
+    "Enrollment": {
+      "title": "PPDB Enrollment",
+      "description": "Application form for new students.",
+      "type": "object",
+      "properties": {
+        "unit": { "type": "string" },
+        "studentName": { "type": "string" },
+        "parentName": { "type": "string" },
+        "phone": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "diterima", "ditolak"] },
+        "createdAt": { "type": "number" },
+        "updatedAt": { "type": "number" }
+      },
+      "required": ["unit", "studentName", "parentName", "phone", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Stores user profiles with their roles and units."
+    },
+    "students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Stores student directory."
+    },
+    "transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Stores all financial transactions for cashflow tracking."
+    },
+    "enrollments/{enrollmentId}": {
+      "schema": { "$ref": "#/entities/Enrollment" },
+      "description": "Stores PPDB applications."
+    }
+  }
+}

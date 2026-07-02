@@ -1,0 +1,8 @@
+{
+  "name": "Sistem Manajemen Tanwiriyyah",
+  "description": "Sistem Informasi Manajemen Terintegrasi Yayasan Madrasah Tanwiriyyah",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
